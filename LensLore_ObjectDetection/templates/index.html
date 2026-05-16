@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lens Lore - Intelligent Object Detection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .mode-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 0.9em;
+        }
+        
+        .content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .upload-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px dashed #dee2e6;
+        }
+        
+        .results-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .upload-box {
+            text-align: center;
+            padding: 40px 20px;
+            border: 2px dashed #adb5bd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .upload-box:hover {
+            border-color: #3498db;
+            background: #e3f2fd;
+        }
+        
+        .upload-icon {
+            font-size: 3em;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+        
+        .file-info {
+            margin-top: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+            display: none;
+        }
+        
+        .file-name {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        
+        .file-size {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-realtime {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+        
+        .result-image {
+            max-width: 100%;
+            border-radius: 10px;
+            display: none;
+            margin-bottom: 20px;
+            border: 2px solid #dee2e6;
+        }
+        
+        .detections-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .detection-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .stats {
+            background: #e8f4fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .no-results {
+            text-align: center;
+            color: #6c757d;
+            padding: 40px;
+            font-style: italic;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .mode-indicator {
+                position: static;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Lens Lore</h1>
+            <p>Intelligent Object Detection System</p>
+            <div class="mode-indicator" id="modeIndicator">
+                
+                    <span style="background: #27ae60; color: white; padding: 5px 10px; border-radius: 15px;">
+                        ✅ AI MODE - Real Object Detection
+                    </span>
+                
+                    <span style="background: #e67e22; color: white; padding: 5px 10px; border-radius: 15px;">
+                        🔶 DEMO MODE - Simulated Detection
+                    </span>
+                
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="upload-section">
+                <h2>📤 Upload Image</h2>
+                <p>Select an image to detect objects using AI</p>
+                
+                <div class="upload-box" onclick="document.getElementById('imageInput').click()">
+                    <div class="upload-icon">📁</div>
+                    <h3 id="uploadTitle">Click to Upload Image</h3>
+                    <p id="uploadSubtitle">Supports JPG, PNG, JPEG formats</p>
+                    
+                    <!-- File info will be displayed here -->
+                    <div class="file-info" id="fileInfo">
+                        <div class="file-name" id="fileName">No file selected</div>
+                        <div class="file-size" id="fileSize">-</div>
+                    </div>
+                </div>
+                
+                <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(this.files[0])">
+                
+                <button class="btn" id="detectBtn" onclick="processImage()">🔍 Detect Objects</button>
+                <button class="btn btn-realtime" onclick="showRealtimeInfo()">📹 Real-time Detection</button>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Processing your image... Please wait</p>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <h2>📊 Quick Preview</h2>
+                <img id="resultImage" class="result-image" alt="Detection Results">
+                
+                <div id="resultsArea">
+                    <div class="no-results" id="noResults">
+                        Upload an image and click "Detect Objects" to see results
+                    </div>
+                </div>
+                
+                <div class="detections-list" id="detectionsList" style="display: none;">
+                    <!-- Detection items will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFile = null;
+        
+        function handleImageUpload(file) {
+            if (file) {
+                currentFile = file;
+                
+                // Update file info display
+                document.getElementById('fileInfo').style.display = 'block';
+                document.getElementById('fileName').textContent = file.name;
+                document.getElementById('fileSize').textContent = `Size: ${(file.size / 1024).toFixed(1)} KB`;
+                
+                // Update upload box text
+                document.getElementById('uploadTitle').textContent = 'File Selected';
+                document.getElementById('uploadSubtitle').textContent = 'Click to change file';
+                
+                // Preview image
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('resultImage').src = e.target.result;
+                    document.getElementById('resultImage').style.display = 'block';
+                    document.getElementById('noResults').style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+                
+                // Enable detect button
+                document.getElementById('detectBtn').disabled = false;
+            }
+        }
+        
+        async function processImage() {
+            if (!currentFile) {
+                alert('Please select an image first');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('image', currentFile);
+            
+            // Show loading state
+            const detectBtn = document.getElementById('detectBtn');
+            const loading = document.getElementById('loading');
+            detectBtn.disabled = true;
+            loading.style.display = 'block';
+            
+            try {
+                const response = await fetch('/detect', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Server error:', response.status, errorText);
+                    alert('Server error: ' + response.status + '\n' + errorText);
+                    return;
+                }
+                
+                const result = await response.json();
+                
+                if (result.error) {
+                    alert('Error: ' + result.error);
+                    return;
+                }
+                
+                // Redirect to results page
+                if (result.redirect_url) {
+                    window.location.href = result.redirect_url;
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error processing image: ' + error.message);
+            } finally {
+                // Reset button and loading
+                detectBtn.disabled = false;
+                loading.style.display = 'none';
+            }
+        }
+        
+        function showRealtimeInfo() {
+            alert('Real-time detection feature coming soon! 🚀\n\nFor now, you can:\n1. Use image upload for detection\n2. Install PyTorch for better AI performance\n3. Check back later for camera support');
+        }
+        
+        // Drag and drop functionality
+        const uploadBox = document.querySelector('.upload-box');
+        
+        uploadBox.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadBox.style.borderColor = '#3498db';
+            uploadBox.style.background = '#e3f2fd';
+        });
+        
+        uploadBox.addEventListener('dragleave', () => {
+            uploadBox.style.borderColor = '#adb5bd';
+            uploadBox.style.background = '';
+        });
+        
+        uploadBox.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadBox.style.borderColor = '#adb5bd';
+            uploadBox.style.background = '';
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleImageUpload(files[0]);
+            }
+        });
+        
+        // Initialize button state
+        document.getElementById('detectBtn').disabled = true;
+    </script>
+</body>
+</html>

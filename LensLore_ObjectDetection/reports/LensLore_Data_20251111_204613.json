@@ -1,0 +1,73 @@
+{
+  "report_metadata": {
+    "report_id": "LL1762874173",
+    "timestamp": "2025-11-11 20:46:13",
+    "system_version": "Lens Lore v1.0",
+    "detection_mode": "AI"
+  },
+  "file_info": {
+    "original_filename": "modern office workspace.jpg",
+    "processing_time": 0.3101162910461426,
+    "scene_description": "\ud83c\udf93 Classroom"
+  },
+  "detection_results": {
+    "total_objects": 4,
+    "unique_objects": 3,
+    "object_counts": {
+      "laptop": 1,
+      "person": 2,
+      "cup": 1
+    },
+    "detections": [
+      {
+        "bbox": [
+          3.870534896850586,
+          2645.201416015625,
+          1923.0794677734375,
+          3969.470458984375
+        ],
+        "confidence": 0.8994887471199036,
+        "class_id": 63,
+        "class_name": "laptop"
+      },
+      {
+        "bbox": [
+          852.5038452148438,
+          0.0,
+          3470.414794921875,
+          3878.880859375
+        ],
+        "confidence": 0.7907400727272034,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          2727.67919921875,
+          53.43017578125,
+          5993.45361328125,
+          3944.10546875
+        ],
+        "confidence": 0.70745450258255,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          2611.718994140625,
+          3389.6884765625,
+          3319.157958984375,
+          3992.1923828125
+        ],
+        "confidence": 0.4245910346508026,
+        "class_id": 41,
+        "class_name": "cup"
+      }
+    ]
+  },
+  "analysis_metrics": {
+    "average_confidence": 0.7055685892701149,
+    "most_common_object": "person",
+    "detection_quality": "High"
+  }
+}

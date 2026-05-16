@@ -1,0 +1,24 @@
+{
+  "report_metadata": {
+    "report_id": "LL1763741642",
+    "timestamp": "2025-11-21 21:44:02",
+    "system_version": "Lens Lore v1.0",
+    "detection_mode": "AI"
+  },
+  "file_info": {
+    "original_filename": "mountain.jpg",
+    "processing_time": 0.20943689346313477,
+    "scene_description": "\ud83d\udd0d No objects detected"
+  },
+  "detection_results": {
+    "total_objects": 0,
+    "unique_objects": 0,
+    "object_counts": {},
+    "detections": []
+  },
+  "analysis_metrics": {
+    "average_confidence": 0,
+    "most_common_object": "None",
+    "detection_quality": "High"
+  }
+}

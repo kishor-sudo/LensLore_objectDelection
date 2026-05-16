@@ -1,0 +1,50 @@
+{
+  "report_metadata": {
+    "report_id": "LL1762924384",
+    "timestamp": "2025-11-12 10:43:04",
+    "system_version": "Lens Lore v1.0",
+    "detection_mode": "AI"
+  },
+  "file_info": {
+    "original_filename": "Screenshot_20251112_103727_Google.jpg",
+    "processing_time": 0.46778106689453125,
+    "scene_description": "\ud83d\udcf7 General Scene with apple, orange"
+  },
+  "detection_results": {
+    "total_objects": 2,
+    "unique_objects": 2,
+    "object_counts": {
+      "apple": 1,
+      "orange": 1
+    },
+    "detections": [
+      {
+        "bbox": [
+          42.58951950073242,
+          297.0167236328125,
+          1033.458984375,
+          1242.973388671875
+        ],
+        "confidence": 0.8595465421676636,
+        "class_id": 47,
+        "class_name": "apple"
+      },
+      {
+        "bbox": [
+          459.4945983886719,
+          49.37850570678711,
+          884.3158569335938,
+          310.2427978515625
+        ],
+        "confidence": 0.3061332106590271,
+        "class_id": 49,
+        "class_name": "orange"
+      }
+    ]
+  },
+  "analysis_metrics": {
+    "average_confidence": 0.5828398764133453,
+    "most_common_object": "apple",
+    "detection_quality": "High"
+  }
+}

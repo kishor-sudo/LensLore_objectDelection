@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Results - Lens Lore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .scene-description {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 600px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .scene-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .scene-subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .report-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .report-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #2c3e50;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .report-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .report-btn.pdf {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .report-btn.json {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-5px);
+        }
+        
+        .content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .results-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .image-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .result-image {
+            max-width: 100%;
+            border-radius: 10px;
+            border: 3px solid #dee2e6;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        .objects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .object-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid #e9ecef;
+        }
+        
+        .object-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+        
+        .object-name {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+        }
+        
+        .object-count {
+            font-size: 1.2em;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .confidence-badge {
+            background: #e8f4fc;
+            color: #3498db;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 8px;
+            display: inline-block;
+        }
+        
+        .detection-mode {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .mode-ai {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .mode-demo {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeaa7;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .timestamp {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .report-info {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .objects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .scene-title {
+                font-size: 1.5em;
+            }
+            
+            .report-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .back-btn {
+                position: static;
+                margin-bottom: 20px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="/new-detection" class="back-btn">
+                ← New Detection
+            </a>
+            <h1>🎯 Detection Results</h1>
+            <p>Detailed Analysis of Detected Objects</p>
+            
+            <!-- Scene Description Section -->
+            <div class="scene-description">
+                <div class="scene-title">{{ results.scene_description }}</div>
+                <div class="scene-subtitle">Based on analysis of detected objects</div>
+            </div>
+            
+            <!-- Report Download Buttons -->
+            <div class="report-actions">
+                <a href="/download/pdf" class="report-btn pdf" download>
+                    📄 Download PDF Report
+                </a>
+                <a href="/download/json" class="report-btn json" download>
+                    📊 Download JSON Data
+                </a>
+            </div>
+            
+            <div class="detection-mode {% if results.mode == 'AI' %}mode-ai{% else %}mode-demo{% endif %}">
+                {% if results.mode == 'AI' %}
+                    🤖 AI MODE - Real Object Detection
+                {% else %}
+                    🎭 DEMO MODE - Simulated Detection
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="image-section">
+                <h2 class="section-title">📸 Processed Image</h2>
+                <img src="data:image/jpeg;base64,{{ results.image_data }}" 
+                     alt="Detection Results" 
+                     class="result-image">
+                <div class="timestamp">
+                    Processed in {{ results.processing_time }} seconds
+                </div>
+                
+                <div class="report-info">
+                    <strong>📋 Report Generated:</strong> LL{{ results.report_id }}<br>
+                    <strong>🕒 Timestamp:</strong> {{ results.timestamp }}
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <h2 class="section-title">📊 Detection Summary</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ results.total_objects }}</div>
+                        <div class="stat-label">Total Objects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">{{ results.unique_objects }}</div>
+                        <div class="stat-label">Unique Objects</div>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">🎯 Detected Objects</h3>
+                
+                <div class="objects-grid">
+                    {% for object_name, count in results.object_counts.items() %}
+                    <div class="object-card">
+                        <div class="object-name">{{ object_name }}</div>
+                        <div class="object-count">{{ count }} detected</div>
+                        {% for detection in results.detections %}
+                            {% if detection.class_name == object_name and loop.first %}
+                                <div class="confidence-badge">
+                                    Confidence: {{ (detection.confidence * 100)|round(1) }}%
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="timestamp">
+                    Analysis completed: {{ results.timestamp }}<br>
+                    Report ID: LL{{ results.report_id }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add animation to scene description
+        document.addEventListener('DOMContentLoaded', function() {
+            const sceneDescription = document.querySelector('.scene-description');
+            sceneDescription.style.opacity = '0';
+            sceneDescription.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                sceneDescription.style.transition = 'all 0.8s ease';
+                sceneDescription.style.opacity = '1';
+                sceneDescription.style.transform = 'translateY(0)';
+            }, 300);
+            
+            // Add hover effect to object cards
+            const objectCards = document.querySelectorAll('.object-card');
+            objectCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Add click effects to report buttons
+            const reportButtons = document.querySelectorAll('.report-btn');
+            reportButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

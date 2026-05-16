@@ -1,0 +1,24 @@
+{
+  "report_metadata": {
+    "report_id": "LL1762949908",
+    "timestamp": "2025-11-12 17:48:28",
+    "system_version": "Lens Lore v1.0",
+    "detection_mode": "AI"
+  },
+  "file_info": {
+    "original_filename": "IMG-20251007-WA0034[1].jpg",
+    "processing_time": 0.503652811050415,
+    "scene_description": "\ud83d\udd0d No objects detected"
+  },
+  "detection_results": {
+    "total_objects": 0,
+    "unique_objects": 0,
+    "object_counts": {},
+    "detections": []
+  },
+  "analysis_metrics": {
+    "average_confidence": 0,
+    "most_common_object": "None",
+    "detection_quality": "High"
+  }
+}

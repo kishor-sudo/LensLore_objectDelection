@@ -1,0 +1,107 @@
+{
+  "report_metadata": {
+    "report_id": "LL1762923692",
+    "timestamp": "2025-11-12 10:31:32",
+    "system_version": "Lens Lore v1.0",
+    "detection_mode": "AI"
+  },
+  "file_info": {
+    "original_filename": "reception area.jpg",
+    "processing_time": 0.5907673835754395,
+    "scene_description": "\ud83c\udf93 Classroom"
+  },
+  "detection_results": {
+    "total_objects": 7,
+    "unique_objects": 4,
+    "object_counts": {
+      "person": 4,
+      "chair": 1,
+      "vase": 1,
+      "dining table": 1
+    },
+    "detections": [
+      {
+        "bbox": [
+          635.4412841796875,
+          2152.86279296875,
+          2259.866943359375,
+          4434.42138671875
+        ],
+        "confidence": 0.9121269583702087,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          5704.75341796875,
+          1522.8609619140625,
+          6717.607421875,
+          3983.4189453125
+        ],
+        "confidence": 0.9100145697593689,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          3419.8232421875,
+          937.1846923828125,
+          5715.19091796875,
+          3463.592041015625
+        ],
+        "confidence": 0.6632407307624817,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          397.8360900878906,
+          3172.83642578125,
+          806.0062255859375,
+          4464.31494140625
+        ],
+        "confidence": 0.5860635638237,
+        "class_id": 56,
+        "class_name": "chair"
+      },
+      {
+        "bbox": [
+          3154.795166015625,
+          3614.947265625,
+          3420.967529296875,
+          3971.1025390625
+        ],
+        "confidence": 0.5676341652870178,
+        "class_id": 75,
+        "class_name": "vase"
+      },
+      {
+        "bbox": [
+          5581.96240234375,
+          1604.176513671875,
+          5967.50439453125,
+          3143.81640625
+        ],
+        "confidence": 0.5495781302452087,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          1501.31005859375,
+          2737.527587890625,
+          6720.0,
+          4437.82275390625
+        ],
+        "confidence": 0.3459055721759796,
+        "class_id": 60,
+        "class_name": "dining table"
+      }
+    ]
+  },
+  "analysis_metrics": {
+    "average_confidence": 0.6477948129177094,
+    "most_common_object": "person",
+    "detection_quality": "High"
+  }
+}

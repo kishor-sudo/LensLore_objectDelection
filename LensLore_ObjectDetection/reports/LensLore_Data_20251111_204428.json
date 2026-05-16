@@ -1,0 +1,137 @@
+{
+  "report_metadata": {
+    "report_id": "LL1762874068",
+    "timestamp": "2025-11-11 20:44:28",
+    "system_version": "Lens Lore v1.0",
+    "detection_mode": "AI"
+  },
+  "file_info": {
+    "original_filename": "festival crowd.jpg",
+    "processing_time": 0.5973324775695801,
+    "scene_description": "\ud83c\udfd6\ufe0f Beach Scene"
+  },
+  "detection_results": {
+    "total_objects": 10,
+    "unique_objects": 1,
+    "object_counts": {
+      "person": 10
+    },
+    "detections": [
+      {
+        "bbox": [
+          1591.3353271484375,
+          1365.6575927734375,
+          2055.00390625,
+          2142.09033203125
+        ],
+        "confidence": 0.8233941793441772,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          518.8612060546875,
+          1372.63037109375,
+          1073.205810546875,
+          2139.78125
+        ],
+        "confidence": 0.812452495098114,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          1072.9949951171875,
+          1369.80029296875,
+          1565.2747802734375,
+          2140.899169921875
+        ],
+        "confidence": 0.7531622648239136,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          2404.106689453125,
+          1567.492919921875,
+          2934.719970703125,
+          2148.408935546875
+        ],
+        "confidence": 0.7498765587806702,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          3475.005859375,
+          1752.985595703125,
+          3821.9453125,
+          2146.114990234375
+        ],
+        "confidence": 0.7240504622459412,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          51.9176139831543,
+          1184.567626953125,
+          366.3684387207031,
+          2142.821044921875
+        ],
+        "confidence": 0.5906684398651123,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          309.77813720703125,
+          1203.781005859375,
+          607.5877685546875,
+          2144.9951171875
+        ],
+        "confidence": 0.5496150851249695,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          0.22585400938987732,
+          1229.47412109375,
+          115.65863800048828,
+          2139.25390625
+        ],
+        "confidence": 0.5281458497047424,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          3193.819580078125,
+          1281.45751953125,
+          3674.00390625,
+          2142.326904296875
+        ],
+        "confidence": 0.5278787016868591,
+        "class_id": 0,
+        "class_name": "person"
+      },
+      {
+        "bbox": [
+          1201.4078369140625,
+          1206.0142822265625,
+          1553.1639404296875,
+          1538.2496337890625
+        ],
+        "confidence": 0.25000813603401184,
+        "class_id": 0,
+        "class_name": "person"
+      }
+    ]
+  },
+  "analysis_metrics": {
+    "average_confidence": 0.6309252172708512,
+    "most_common_object": "person",
+    "detection_quality": "High"
+  }
+}

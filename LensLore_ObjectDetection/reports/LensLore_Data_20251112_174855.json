@@ -1,0 +1,24 @@
+{
+  "report_metadata": {
+    "report_id": "LL1762949935",
+    "timestamp": "2025-11-12 17:48:55",
+    "system_version": "Lens Lore v1.0",
+    "detection_mode": "AI"
+  },
+  "file_info": {
+    "original_filename": "green-corn-leaves-summer-yard-260nw-505508758.jpg",
+    "processing_time": 0.6468372344970703,
+    "scene_description": "\ud83d\udd0d No objects detected"
+  },
+  "detection_results": {
+    "total_objects": 0,
+    "unique_objects": 0,
+    "object_counts": {},
+    "detections": []
+  },
+  "analysis_metrics": {
+    "average_confidence": 0,
+    "most_common_object": "None",
+    "detection_quality": "High"
+  }
+}
